@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import PhotoFrame from "@/components/site/PhotoFrame";
 import { formatRupiah } from "@/lib/site";
 
-export default function BrowniesCard({ product, photos }) {
+export default function BrowniesCard({ product, ctaLabel }) {
   if (!product) return null;
 
   return (
@@ -11,10 +11,10 @@ export default function BrowniesCard({ product, photos }) {
         {product.photos.map((photo) => (
           <PhotoFrame
             key={photo.slot}
-            src={photos[photo.slot]}
+            src={photo.image}
             alt={`${product.name} ${photo.caption}`}
             caption={photo.caption}
-            slotLabel={`Brownies ${photo.caption}`}
+            slotLabel={`${product.name} ${photo.caption}`}
             className="aspect-[3/2]"
           />
         ))}
@@ -39,7 +39,7 @@ export default function BrowniesCard({ product, photos }) {
           href="#pesan"
           className="inline-flex shrink-0 items-center gap-2 border-t border-[#EAD8C0] pt-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#3E2723] transition-colors hover:text-[#9A6B2F] md:border-none md:pt-0"
         >
-          Pilih untuk dipesan
+          {ctaLabel}
           <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
         </a>
       </div>

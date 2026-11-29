@@ -1,8 +1,10 @@
 import { Image } from "@/components/ui/image";
 import Reveal from "@/components/site/Reveal";
-import { IMAGES } from "@/lib/site";
+import { useContent } from "@/lib/content";
 
 export default function Signature() {
+  const { images, signature } = useContent();
+
   return (
     <section id="heart-of-rafline" className="border-t border-[#EAD8C0] bg-[#FAF6EE] py-20 md:py-28">
       <div className="mx-auto grid w-full max-w-[1280px] items-center gap-10 px-5 md:grid-cols-2 md:gap-16 md:px-8">
@@ -10,8 +12,8 @@ export default function Signature() {
           <div className="absolute -bottom-3 -left-3 hidden h-full w-full border border-[#C5A059]/60 md:block" aria-hidden="true" />
           <div className="relative aspect-[4/5] overflow-hidden bg-[#EAD8C0]">
             <Image
-              src={IMAGES.craft}
-              alt="Tangan memanggang menggulung sponge cake di atas kertas roti dengan taburan kakao"
+              src={images.craft}
+              alt={signature.imageAlt}
               className="h-full w-full object-cover"
               fittingType="fill"
             />
@@ -19,22 +21,14 @@ export default function Signature() {
         </Reveal>
 
         <Reveal delay={120}>
-          <p className="text-[14px] font-medium uppercase tracking-[0.18em] text-[#9A6B2F]">The Heart of Rafline</p>
+          <p className="text-[14px] font-medium uppercase tracking-[0.18em] text-[#9A6B2F]">{signature.kicker}</p>
           <div className="mt-4 h-px w-16 bg-[#C5A059]" aria-hidden="true" />
           <div className="mt-6 space-y-4 text-[14px] leading-[1.8] text-[#3E2723]/75">
-            <p>
-              RAFLINE BAKERY menghadirkan pilihan Roll Cake dan brownies untuk menemani momen sehari-hari maupun
-              perayaan kecil bersama orang-orang tersayang.
-            </p>
-            <p>
-              Kami percaya sebuah sajian yang sederhana dapat terasa istimewa ketika dibuat dengan perhatian pada
-              rasa, tekstur, dan detail. Itulah karakter yang ingin kami hadirkan dalam setiap produk RAFLINE.
-            </p>
-            <p className="text-[#3E2723]/60 italic">
-              Hangat, penuh perhatian, dan dekat dengan momen kebersamaan.
-            </p>
+            <p>{signature.paragraphOne}</p>
+            <p>{signature.paragraphTwo}</p>
+            <p className="text-[#3E2723]/60 italic">{signature.quote}</p>
           </div>
-          <p className="font-display mt-8 text-lg tracking-[0.18em] text-[#3E2723]">RAFLINE BAKERY</p>
+          <p className="font-display mt-8 text-lg tracking-[0.18em] text-[#3E2723]">{signature.signoff}</p>
         </Reveal>
       </div>
     </section>

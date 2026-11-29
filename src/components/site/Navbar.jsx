@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { IMAGES, NAV_LINKS } from "@/lib/site";
+import { navLinks } from "@/lib/site";
+import { useContent } from "@/lib/content";
 import { Image } from "@/components/ui/image";
 import { cn } from "@/lib/utils";
 
 export default function Navbar() {
+  const { brand, images, nav } = useContent();
+  const NAV_LINKS = navLinks(nav);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -26,14 +29,14 @@ export default function Navbar() {
         <a href="#top" className="group flex items-center gap-3 md:gap-4">
           <span className="block h-20 w-20 shrink-0 overflow-hidden rounded-full md:h-[104px] md:w-[104px]">
             <Image
-              src={IMAGES.logo}
-              alt="Logo RAFLINE BAKERY"
+              src={images.logo}
+              alt={`Logo ${brand.nameFirst} ${brand.nameSecond}`}
               className="h-full w-full rounded-full object-cover"
               fittingType="fill"
             />
           </span>
           <span className="font-display whitespace-nowrap text-[15px] uppercase leading-none tracking-[0.14em] text-[#3E2723] md:text-[22px] md:tracking-[0.18em]">
-            RAFLINE <span className="text-[#9A6B2F]">BAKERY</span>
+            {brand.nameFirst} <span className="text-[#9A6B2F]">{brand.nameSecond}</span>
           </span>
         </a>
 

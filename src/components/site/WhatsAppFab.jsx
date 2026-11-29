@@ -1,10 +1,13 @@
 import { MessageCircle } from "lucide-react";
 import { waLink } from "@/lib/site";
+import { useContent } from "@/lib/content";
 
 export default function WhatsAppFab() {
+  const { brand } = useContent();
+
   return (
     <a
-      href={waLink()}
+      href={waLink(brand.whatsappNumber, brand.whatsappGreeting)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Pesan RAFLINE BAKERY via WhatsApp"

@@ -2,14 +2,14 @@ import { ArrowUpRight } from "lucide-react";
 import PhotoFrame from "@/components/site/PhotoFrame";
 import { formatRupiah } from "@/lib/site";
 
-export default function RollCard({ product, photos }) {
+export default function RollCard({ product, ctaLabel }) {
   return (
     <article className="group flex h-full flex-col border border-[#EAD8C0] bg-white transition-colors duration-500 hover:border-[#C5A059]">
       <div className="grid grid-cols-2 gap-px bg-[#EAD8C0]">
         {product.photos.map((photo) => (
           <PhotoFrame
             key={photo.slot}
-            src={photos[photo.slot]}
+            src={photo.image}
             alt={`${product.name} ${photo.caption}`}
             caption={photo.caption}
             className="aspect-[4/5]"
@@ -35,7 +35,7 @@ export default function RollCard({ product, photos }) {
           href="#pesan"
           className="mt-auto inline-flex items-center gap-2 border-t border-[#EAD8C0] pt-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#3E2723] transition-colors hover:text-[#9A6B2F] md:mt-7"
         >
-          Pilih untuk dipesan
+          {ctaLabel}
           <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
         </a>
       </div>

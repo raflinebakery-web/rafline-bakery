@@ -2,13 +2,17 @@ import { useState } from "react";
 import { MessageCircle, ShoppingBag } from "lucide-react";
 import Reveal from "@/components/site/Reveal";
 import OrderDateField from "@/components/site/OrderDateField";
-import { formatRupiah, formatTanggal, PRODUCTS, SLICING_FEE, waLink } from "@/lib/site";
+import { formatRupiah, formatTanggal, waLink } from "@/lib/site";
+import { useContent } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 const fieldClass = "mt-2 w-full border border-[#EAD8C0] bg-white px-4 py-3 text-[13px] text-[#3E2723] outline-none transition focus:border-[#C5A059]";
 const labelClass = "text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6B4A3F]";
 
 export default function OrderCta() {
+  const { brand, products, sliced: slicedContent, order } = useContent();
+  const PRODUCTS = products.items;
+  const SLICING_FEE = slicedContent.fee;
   const [productId, setProductId] = useState("");
   const [variantId, setVariantId] = useState("");
   const [sliced, setSliced] = useState(false);
@@ -84,14 +88,11 @@ export default function OrderCta() {
     <section id="pesan" className="border-t border-[#EAD8C0] bg-[#FAF6EE] py-20 md:py-28">
       <div className="mx-auto w-full max-w-[1280px] px-5 md:px-8">
         <Reveal className="mx-auto max-w-[680px] text-center">
-          <p className="font-medium uppercase tracking-[0.34em] text-[#9A6B2F] text-lg md:text-lg">Cara Pesan</p>
+          <p className="font-medium uppercase tracking-[0.34em] text-[#9A6B2F] text-lg md:text-lg">{order.kicker}</p>
           <h2 className="font-display mt-4 text-[clamp(1.9rem,1.3rem_+_2.2vw,3rem)] leading-[1.1] text-[#3E2723]">
-            Pilih favoritmu, pesan dengan mudah.
+            {order.title}
           </h2>
-          <p className="mt-4 text-[13px] leading-relaxed text-[#3E2723]/70">
-            Isi pilihan di bawah. Total harga dihitung otomatis, lalu rangkuman pesanan dikirim melalui WhatsApp
-            RAFLINE BAKERY.
-          </p>
+          <p className="mt-4 text-[13px] leading-relaxed text-[#3E2723]/70">{order.intro}</p>
         </Reveal>
 
         <div className="mx-auto mt-10 grid max-w-[980px] gap-8 md:mt-14 md:grid-cols-[1.2fr_0.8fr]">
@@ -135,7 +136,7 @@ export default function OrderCta() {
                     
                         <span>
                           <span className="block text-[12px] font-semibold text-[#3E2723]">
-                            Potong jadi 10 pcs & kemasan individual
+                            {slicedContent.feeLabel}
                           </span>
                           <span className="mt-0.5 block text-[10.5px] uppercase tracking-[0.14em] text-[#9A6B2F]">
                             Tambahan {formatRupiah(SLICING_FEE)}
@@ -243,7 +244,7 @@ export default function OrderCta() {
                       </div>
                       {slicingFee > 0 &&
                     <div className="flex items-baseline justify-between gap-4">
-                          <span>Potong 10 pcs & kemasan individual</span>
+                          <span>{slicedContent.feeLabel}</span>
                           <span className="whitespace-nowrap font-semibold text-[#3E2723]">+{formatRupiah(slicingFee)}</span>
                         </div>
                     }
@@ -267,27 +268,22 @@ export default function OrderCta() {
                 <button
                   type="button"
                   disabled={!ready}
-                  onClick={() => window.open(waLink(message), "_blank", "noopener,noreferrer")}
+                  onClick={() => window.open(waLink(brand.whatsappNumber, message), "_blank", "noopener,noreferrer")}
                   className="inline-flex w-full items-center justify-center gap-2.5 border border-[#3E2723] bg-[#C5A059] px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2A1B18] transition hover:bg-[#3E2723] hover:text-[#FDFBF7] disabled:cursor-not-allowed disabled:opacity-45">
                   
                   <MessageCircle className="h-4 w-4" />
-                  Pesan via WhatsApp
+                  {order.buttonLabel}
                 </button>
-                <p className="text-center text-[10px] leading-relaxed text-[#3E2723]/55">
-                  Harga belum termasuk ongkos kirim. Ketersediaan dan jadwal dikonfirmasi oleh tim RAFLINE.
-                </p>
+                <p className="text-center text-[10px] leading-relaxed text-[#3E2723]/55">{order.disclaimer}</p>
               </div>
             </div>
           </Reveal>
 
           <Reveal delay={120}>
             <div className="border border-[#EAD8C0] bg-[#FDFBF7] p-6 md:p-8">
-              <h3 className="font-display text-[25px] text-[#3E2723]">Langkah berikutnya</h3>
+              <h3 className="font-display text-[25px] text-[#3E2723]">{order.stepsTitle}</h3>
               <ol className="mt-7 grid gap-6">
-                {[
-                ["01", "Pilih produk", "Tentukan varian, ukuran, penyajian, dan jumlah."],
-                ["02", "Cek estimasi", "Total harga dihitung otomatis, belum termasuk ongkos kirim."],
-                ["03", "Konfirmasi", "Kami akan mengonfirmasi ketersediaan, ongkos kirim, dan jadwal."]].
+                {order.steps.map((step, index) => [String(index + 1).padStart(2, "0"), step.title, step.copy]).
                 map(([number, title, copy]) =>
                 <li key={number} className="flex gap-4">
                     <span className="font-display text-[15px] tracking-[0.16em] text-[#C5A059]">{number}</span>
@@ -299,11 +295,9 @@ export default function OrderCta() {
                 )}
               </ol>
               <div className="mt-8 border-t border-[#EAD8C0] pt-6">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6B4A3F]">WhatsApp pemesanan</p>
-                <p className="mt-2 text-[13px] text-[#3E2723]">+62 815-1747-3724</p>
-                <p className="mt-2 text-[11px] leading-relaxed text-[#3E2723]/55">
-                  Pesanan belum otomatis dibayar atau dikonfirmasi sampai tim RAFLINE membalas pesan Anda.
-                </p>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6B4A3F]">{order.contactLabel}</p>
+                <p className="mt-2 text-[13px] text-[#3E2723]">{brand.whatsappDisplay}</p>
+                <p className="mt-2 text-[11px] leading-relaxed text-[#3E2723]/55">{order.contactNote}</p>
               </div>
             </div>
           </Reveal>
