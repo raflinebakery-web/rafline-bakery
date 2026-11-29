@@ -57,6 +57,9 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), localApi()],
+    server: {
+      allowedHosts: ["sb-5og6nuszjon3.vercel.run", ".vercel.run"],
+    },
     resolve: {
       alias: { "@": path.resolve(import.meta.dirname, "src") },
     },
