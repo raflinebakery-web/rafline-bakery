@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { IMAGES, NAV_LINKS } from "@/lib/site";
+import { useSiteContent } from "@/lib/SiteContentContext";
 import { Image } from "@/components/ui/image";
 import { cn } from "@/lib/utils";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { images } = useSiteContent();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -26,7 +28,7 @@ export default function Navbar() {
         <a href="#top" className="group flex items-center gap-3 md:gap-4">
           <span className="block h-20 w-20 shrink-0 overflow-hidden rounded-full md:h-[104px] md:w-[104px]">
             <Image
-              src={IMAGES.logo}
+              src={images.logo || IMAGES.logo}
               alt="Logo RAFLINE BAKERY"
               className="h-full w-full rounded-full object-cover"
               fittingType="fill"

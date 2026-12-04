@@ -1,8 +1,10 @@
 import { Instagram, Music2, MessageCircle } from "lucide-react";
 import { BRAND, IMAGES, NAV_LINKS, waLink } from "@/lib/site";
+import { useSiteContent } from "@/lib/SiteContentContext";
 import { Image } from "@/components/ui/image";
 
 export default function Footer() {
+  const { text, images } = useSiteContent();
   return (
     <footer className="bg-[#2A1B18] py-14 text-[#FDFBF7] md:py-20">
       <div className="mx-auto w-full max-w-[1280px] px-5 md:px-8">
@@ -10,7 +12,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-4">
               <Image
-                src={IMAGES.logo}
+                src={images.logo || IMAGES.logo}
                 alt="Logo RAFLINE BAKERY"
                 className="h-20 w-20 shrink-0 rounded-full"
                 fittingType="fill"
@@ -20,7 +22,8 @@ export default function Footer() {
               </span>
             </div>
             <p className="mt-4 max-w-[300px] text-[13px] leading-relaxed text-[#FDFBF7]/60">
-              Roll cake dan fudgy brownies dengan bahan pilihan, untuk meja makan keluarga maupun hadiah istimewa.
+              {text?.footer_about ||
+              "Roll cake dan fudgy brownies dengan bahan pilihan, untuk meja makan keluarga maupun hadiah istimewa."}
             </p>
           </div>
 

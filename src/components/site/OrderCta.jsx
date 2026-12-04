@@ -2,6 +2,7 @@ import { useState } from "react";
 import { MessageCircle, ShoppingBag } from "lucide-react";
 import Reveal from "@/components/site/Reveal";
 import OrderDateField from "@/components/site/OrderDateField";
+import { useSiteContent } from "@/lib/SiteContentContext";
 import { formatRupiah, formatTanggal, PRODUCTS, SLICING_FEE, waLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -9,6 +10,7 @@ const fieldClass = "mt-2 w-full border border-[#EAD8C0] bg-white px-4 py-3 text-
 const labelClass = "text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6B4A3F]";
 
 export default function OrderCta() {
+  const { text } = useSiteContent();
   const [productId, setProductId] = useState("");
   const [variantId, setVariantId] = useState("");
   const [sliced, setSliced] = useState(false);
@@ -86,11 +88,11 @@ export default function OrderCta() {
         <Reveal className="mx-auto max-w-[680px] text-center">
           <p className="font-medium uppercase tracking-[0.34em] text-[#9A6B2F] text-lg md:text-lg">Cara Pesan</p>
           <h2 className="font-display mt-4 text-[clamp(1.9rem,1.3rem_+_2.2vw,3rem)] leading-[1.1] text-[#3E2723]">
-            Pilih favoritmu, pesan dengan mudah.
+            {text?.order_heading || "Pilih favoritmu, pesan dengan mudah."}
           </h2>
           <p className="mt-4 text-[13px] leading-relaxed text-[#3E2723]/70">
-            Isi pilihan di bawah. Total harga dihitung otomatis, lalu rangkuman pesanan dikirim melalui WhatsApp
-            RAFLINE BAKERY.
+            {text?.order_intro ||
+            "Isi pilihan di bawah. Total harga dihitung otomatis, lalu rangkuman pesanan dikirim melalui WhatsApp RAFLINE BAKERY."}
           </p>
         </Reveal>
 

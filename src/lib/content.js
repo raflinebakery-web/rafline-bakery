@@ -114,4 +114,13 @@ export async function loadPromos(onlyActive = true) {
   return data || [];
 }
 
+export const formatTanggalId = (date) =>
+  date
+    ? new Date(`${date}T00:00:00`).toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      })
+    : "";
+
 export { parseValues };

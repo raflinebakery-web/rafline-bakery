@@ -100,5 +100,6 @@ export const UPCOMING = [
 export const NAV_LINKS = [
   { label: "Beranda", href: "#top" },
   { label: "Produk", href: "#produk" },
+  { label: "Promo & News", href: "#promo" },
   { label: "Cara Pesan", href: "#pesan" },
 ];

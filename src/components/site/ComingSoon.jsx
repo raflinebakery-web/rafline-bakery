@@ -1,8 +1,16 @@
 import { Image } from "@/components/ui/image";
 import Reveal from "@/components/site/Reveal";
+import { useSiteContent } from "@/lib/SiteContentContext";
 import { UPCOMING, waLink } from "@/lib/site";
 
 export default function ComingSoon() {
+  const { images } = useSiteContent();
+  const upcoming = UPCOMING.map((item) => ({
+    ...item,
+    image:
+      item.id === "cake" ? images.coming_cake || item.image : item.id === "bread" ? images.coming_bread || item.image : item.image,
+  }));
+
   return (
     <section id="cake-bread" className="bg-[#2A1B18] py-20 text-[#FDFBF7] md:py-28">
       <div className="mx-auto w-full max-w-[1280px] px-5 md:px-8">
@@ -22,7 +30,7 @@ export default function ComingSoon() {
         </div>
 
         <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2 md:gap-8">
-          {UPCOMING.map((item, index) => (
+          {upcoming.map((item, index) => (
             <Reveal key={item.id} delay={index * 120}>
               <div className="group relative overflow-hidden">
                 <div className="aspect-[5/4] overflow-hidden bg-[#3E2723]">
