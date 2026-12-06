@@ -2,7 +2,6 @@ import Navbar from "@/components/site/Navbar";
 import Products from "@/components/site/Products";
 import Signature from "@/components/site/Signature";
 import Values from "@/components/site/Values";
-import Promos from "@/components/site/Promos";
 import OrderCta from "@/components/site/OrderCta";
 import Footer from "@/components/site/Footer";
 import WhatsAppFab from "@/components/site/WhatsAppFab";
@@ -17,7 +16,6 @@ export default function Home() {
           <Values />
           <Signature />
           <Products />
-          <Promos />
           <OrderCta />
         </main>
         <Footer />

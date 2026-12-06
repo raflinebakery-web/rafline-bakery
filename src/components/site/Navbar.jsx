@@ -25,7 +25,7 @@ export default function Navbar() {
       )}
     >
       <div className="mx-auto flex h-24 w-full max-w-[1280px] items-center justify-between px-5 md:h-28 md:px-8">
-        <a href="#top" className="group flex items-center gap-3 md:gap-4">
+        <a href="/#top" className="group flex items-center gap-3 pr-5 md:gap-4 md:pr-10">
           <span className="block h-20 w-20 shrink-0 overflow-hidden rounded-full md:h-[104px] md:w-[104px]">
             <Image
               src={images.logo || IMAGES.logo}
@@ -34,12 +34,12 @@ export default function Navbar() {
               fittingType="fill"
             />
           </span>
-          <span className="font-display whitespace-nowrap text-[15px] uppercase leading-none tracking-[0.14em] text-[#3E2723] md:text-[22px] md:tracking-[0.18em]">
+          <span className="translate-y-1 font-display whitespace-nowrap text-[15px] uppercase leading-none tracking-[0.14em] text-[#3E2723] md:text-[22px] md:tracking-[0.18em]">
             RAFLINE <span className="text-[#9A6B2F]">BAKERY</span>
           </span>
         </a>
 
-        <nav className="hidden items-center gap-9 md:flex">
+        <nav className="hidden items-center gap-8 lg:gap-10 md:flex">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}

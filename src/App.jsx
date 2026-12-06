@@ -7,6 +7,7 @@ import ScrollToTop from './components/ScrollToTop';
 import Home from '@/pages/Home';
 import AdminLogin from '@/pages/AdminLogin';
 import AdminDashboard from '@/pages/AdminDashboard';
+import PromoPage from '@/pages/PromoPage';
 import { AdminAuthProvider } from '@/lib/AdminAuthContext';
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/admin" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
+          <Route path="/promo" element={<PromoPage />} />
           <Route path="/admin/foto" element={<Navigate to="/admin/dashboard" replace />} />
           <Route path="*" element={<PageNotFound />} />
         </Routes>
