@@ -61,9 +61,16 @@ export const TEXT_FIELDS = [
 
 export const IMAGE_SLOTS = [
   { slot: "logo", label: "Logo bulat (navbar & footer)", group: "Identitas" },
-  { slot: "signature", label: "Foto tentang kami", group: "Identitas" },
-  { slot: "coming_cake", label: "Coming soon — Cake", group: "Coming Soon" },
-  { slot: "coming_bread", label: "Coming soon — Bread", group: "Coming Soon" },
+  { slot: "signature", label: "Foto Tentang Kami", group: "Tentang Kami" },
+  { slot: "coming_cake", label: "Coming Soon — Cake", group: "Coming Soon" },
+  { slot: "coming_bread", label: "Coming Soon — Bread", group: "Coming Soon" },
+  { slot: "choco-tanpa-topping", label: "Choco Roll — Tanpa topping", group: "Katalog Produk" },
+  { slot: "choco-dengan-topping", label: "Choco Roll — Dengan topping", group: "Katalog Produk" },
+  { slot: "cheese-tanpa-topping", label: "Cheese Roll — Tanpa topping", group: "Katalog Produk" },
+  { slot: "cheese-dengan-topping", label: "Cheese Roll — Dengan topping", group: "Katalog Produk" },
+  { slot: "roll-potongan", label: "Roll Cake — Dipotong 10 pcs", group: "Katalog Produk" },
+  { slot: "brownies-10x20", label: "Brownies — Ukuran 10 × 20 cm", group: "Katalog Produk" },
+  { slot: "brownies-20x20", label: "Brownies — Ukuran 20 × 20 cm", group: "Katalog Produk" },
 ];
 
 const parseValues = (raw) =>
