@@ -7,11 +7,13 @@ import ScrollToTop from './components/ScrollToTop';
 import Home from '@/pages/Home';
 import AdminLogin from '@/pages/AdminLogin';
 import AdminDashboard from '@/pages/AdminDashboard';
+import { AdminAuthProvider } from '@/lib/AdminAuthContext';
 
 function App() {
   return (
     <QueryClientProvider client={queryClientInstance}>
-      <Router>
+      <AdminAuthProvider>
+        <Router>
         <ScrollToTop />
         <Routes>
           <Route path="/" element={<Home />} />
@@ -20,7 +22,8 @@ function App() {
           <Route path="/admin/foto" element={<Navigate to="/admin/dashboard" replace />} />
           <Route path="*" element={<PageNotFound />} />
         </Routes>
-      </Router>
+        </Router>
+      </AdminAuthProvider>
       <Toaster />
     </QueryClientProvider>
   )

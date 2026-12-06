@@ -13,35 +13,49 @@ export function AdminAuthProvider({ children }) {
     if (!currentUser) {
       setIsAdmin(false);
       setLoading(false);
-      return;
+      return false;
     }
     try {
       const { data, error } = await supabase.rpc("is_admin");
       if (error) throw error;
-      setIsAdmin(Boolean(data));
+      const admin = Boolean(data);
+      setIsAdmin(admin);
+      return admin;
     } catch {
       setIsAdmin(false);
+      return false;
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
+    let active = true;
+
     supabase.auth
       .getSession()
       .then(({ data }) => {
-        setUser(data?.session?.user || null);
-        return refreshAdminState(data?.session?.user || null);
+        if (!active) return;
+        const currentUser = data?.session?.user || null;
+        setUser(currentUser);
+        return refreshAdminState(currentUser);
       })
-      .catch(() => setLoading(false));
+      .catch(() => {
+        if (active) setLoading(false);
+      });
 
     const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
       const nextUser = session?.user || null;
       setUser(nextUser);
-      refreshAdminState(nextUser);
+      (async () => {
+        await refreshAdminState(nextUser);
+      })();
     });
 
-    return () => sub?.subscription?.unsubscribe?.();
+    return () => {
+      active = false;
+      sub?.subscription?.unsubscribe?.();
+    };
   }, []);
 
   useEffect(() => {
@@ -58,8 +72,19 @@ export function AdminAuthProvider({ children }) {
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) throw error;
     setUser(data.user);
-    await refreshAdminState(data.user);
-    return data.user;
+    const admin = await refreshAdminState(data.user);
+    return { user: data.user, isAdmin: admin };
+  };
+
+  const signUp = async (email, password) => {
+    const { data, error } = await supabase.auth.signUp({ email, password });
+    if (error) throw error;
+    if (!data.user || !data.session) {
+      throw new Error("EMAIL_CONFIRMATION_REQUIRED");
+    }
+    setUser(data.user);
+    const admin = await refreshAdminState(data.user);
+    return { user: data.user, isAdmin: admin };
   };
 
   const signOut = async () => {
@@ -71,17 +96,18 @@ export function AdminAuthProvider({ children }) {
   const claimAdmin = async () => {
     const { data, error } = await supabase.rpc("try_claim_admin");
     if (error) throw error;
-    await refreshAdminState(user);
+    const { data: userData } = await supabase.auth.getUser();
+    const admin = await refreshAdminState(userData?.user || user);
     await supabase
       .rpc("has_admin")
       .then(({ data: exists }) => setAdminExists(Boolean(exists)))
       .catch(() => {});
-    return Boolean(data);
+    return Boolean(data) && admin;
   };
 
   return (
     <AdminAuthContext.Provider
-      value={{ user, isAdmin, adminExists, loading, signIn, signOut, claimAdmin }}
+      value={{ user, isAdmin, adminExists, loading, signIn, signUp, signOut, claimAdmin }}
     >
       {children}
     </AdminAuthContext.Provider>
